@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>দলিল ফিগার (Dalil Figure)</title>
     <meta name="description" content="দলিল ফিগার ও প্রিন্ট প্রস্তুতকারী অ্যাপ্লিকেশন - জমি জমা সংক্রান্ত দলিল সংরক্ষণ ও প্রিন্ট পেজ জেনারেটর">
     <meta property="og:title" content="দলিল ফিগার (Dalil Figure)">
@@ -10,7 +10,7 @@
     <meta property="og:type" content="website">
     <!-- PWA Link & Icons (Relative paths for GitHub Pages & Root domain compatibility) -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#1a73e8">
+    <meta name="theme-color" content="#ffffff">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -19,10 +19,68 @@
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Bundled Local Fonts & Material Icons (Zero network delay, 100% instant offline launch) -->
+    <style>
+        @font-face {
+            font-family: 'Material Icons';
+            font-style: normal;
+            font-weight: 400;
+            font-display: block;
+            src: url('fonts/MaterialIcons-Regular.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'Noto Sans Bengali';
+            font-style: normal;
+            font-weight: 400 700;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('fonts/NotoSansBengali-Bengali.woff2') format('woff2');
+            unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1;
+        }
+        @font-face {
+            font-family: 'Noto Sans Bengali';
+            font-style: normal;
+            font-weight: 400 700;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('fonts/NotoSansBengali-Latin.woff2') format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+            font-family: 'Noto Serif Bengali';
+            font-style: normal;
+            font-weight: 400 800;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('fonts/NotoSerifBengali-Bengali.woff2') format('woff2');
+            unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1;
+        }
+        @font-face {
+            font-family: 'Noto Serif Bengali';
+            font-style: normal;
+            font-weight: 400 800;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('fonts/NotoSerifBengali-Latin.woff2') format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        .material-icons {
+            font-family: 'Material Icons';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            font-feature-settings: 'liga';
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
     
     <!-- Dynamic Print Page Style (Updated via JavaScript for Chrome-like orientation & margins) -->
     <style id="dynamic-print-css">
@@ -63,16 +121,19 @@
             display: flex;
             flex-direction: column;
             overflow: visible;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
         }
         
         /* App Header (Top Bar) */
         .app-bar {
             background-color: #ffffff;
-            height: 54px;
+            min-height: calc(54px + env(safe-area-inset-top, 0px));
+            height: auto;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 10px 0 6px;
+            padding: env(safe-area-inset-top, 0px) calc(10px + env(safe-area-inset-right, 0px)) 0 calc(6px + env(safe-area-inset-left, 0px));
+            border-top: 1px solid #f1f3f4;
             box-shadow: 0 1px 3px rgba(0,0,0,0.06);
             position: sticky;
             top: 0;
@@ -573,14 +634,14 @@
         .settings-menu {
             display: none;
             position: absolute;
-            top: 60px;
-            left: 10px;
+            top: calc(60px + env(safe-area-inset-top, 0px));
+            left: calc(10px + env(safe-area-inset-left, 0px));
             background: #ffffff;
             border-radius: 10px;
             box-shadow: 0 6px 18px rgba(0,0,0,0.18);
             width: 285px;
             max-width: calc(100vw - 20px);
-            max-height: calc(100vh - 76px);
+            max-height: calc(100vh - 76px - env(safe-area-inset-top, 0px));
             overflow-y: auto;
             border: 1px solid #dadce0;
             z-index: 1001;
@@ -1610,7 +1671,7 @@
                 <span class="material-icons">more_vert</span>
             </button>
             <h1>
-                <img src="icon-192.png" alt="দলিল লোগো">
+                <img src="icon-192.png" alt="দলিল লোগো" width="24" height="24" decoding="sync">
                 <span>দলিল ফিগার</span>
                 <span id="header-offline-badge" class="header-offline-badge" style="display: none;" title="অফলাইনে কাজ করছে — সমস্ত ডেটা আপনার ফোনেই সংরক্ষিত">
                     <span class="material-icons" style="font-size:12px;">cloud_off</span>
@@ -2330,10 +2391,15 @@
     const HEADER_KEY = 'myDalilHeaderFinal';
     const DRAFT_KEY = 'myDalilDraftData'; 
 
-    window.onload = function() {
-        // Load settings preferences
+    let isAppBooted = false;
+    function bootApp() {
+        if (isAppBooted) return;
+        isAppBooted = true;
+
+        // 1. Synchronous first-frame UI initialization (zero delay)
         let savedMotherPref = localStorage.getItem('motherNamePref') === 'true';
-        document.getElementById('toggle-mother-name').checked = savedMotherPref;
+        const motherToggle = document.getElementById('toggle-mother-name');
+        if (motherToggle) motherToggle.checked = savedMotherPref;
         toggleMotherSettings(savedMotherPref);
         
         initPrintSettingsUI();
@@ -2349,22 +2415,28 @@
         
         loadGlobalHeader();
         loadFormDraft();
-        
-        initAppUpdateSystem();
-        initOfflineDetection();
         setupDateInputs();
         updateMiddleSectionUI();
-        initPreviewScaleObserver();
-        updatePreviewSheetScale();
 
-        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-            navigator.serviceWorker.register('./service-worker.js')
-                .then(reg => {
-                    console.log('PWA Service Worker active:', reg.scope);
-                })
-                .catch(err => console.log('SW Registration Failed:', err));
-        }
-    };
+        // 2. First animation frame layout scaling & offline badge
+        requestAnimationFrame(() => {
+            initPreviewScaleObserver();
+            updatePreviewSheetScale();
+            initOfflineDetection();
+        });
+
+        // 3. Deferred background tasks (never block app launch)
+        setTimeout(() => {
+            initAppUpdateSystem();
+            if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(reg => {
+                        console.log('PWA Service Worker active:', reg.scope);
+                    })
+                    .catch(err => console.log('SW Registration Failed:', err));
+            }
+        }, 400);
+    }
 
     function showToast(message) {
         const toast = document.getElementById("toast");
@@ -4366,6 +4438,12 @@
 
     function openDirectFileInput() {
         openBackupRestoreHub('import');
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootApp, { once: true });
+    } else {
+        bootApp();
     }
 </script>
 </body>

@@ -28,22 +28,36 @@ fs.copyFileSync(
 );
 console.log('✅ Copied styles.css to root');
 
-// 3. Sync to Android Assets
+// 3. Sync to Android Assets (including bundled offline fonts)
 const androidWwwDir = path.join(rootDir, 'android', 'app', 'src', 'main', 'assets', 'www');
 if (fs.existsSync(androidWwwDir)) {
-    fs.copyFileSync(path.join(rootDir, 'index.html'), path.join(androidWwwDir, 'index.html'));
-    fs.copyFileSync(path.join(rootDir, 'app.js'), path.join(androidWwwDir, 'app.js'));
-    fs.copyFileSync(path.join(rootDir, 'styles.css'), path.join(androidWwwDir, 'styles.css'));
-    if (fs.existsSync(path.join(rootDir, 'manifest.json'))) {
-        fs.copyFileSync(path.join(rootDir, 'manifest.json'), path.join(androidWwwDir, 'manifest.json'));
+    const rootAssets = [
+        'index.html',
+        'app.js',
+        'styles.css',
+        'manifest.json',
+        'icon-192.png',
+        'icon-512.png',
+        'icon.png',
+        'apple-touch-icon.png',
+        'favicon.ico'
+    ];
+    for (const file of rootAssets) {
+        const srcPath = path.join(rootDir, file);
+        if (fs.existsSync(srcPath)) {
+            fs.copyFileSync(srcPath, path.join(androidWwwDir, file));
+        }
     }
-    if (fs.existsSync(path.join(rootDir, 'icon-192.png'))) {
-        fs.copyFileSync(path.join(rootDir, 'icon-192.png'), path.join(androidWwwDir, 'icon-192.png'));
+
+    const fontsSrcDir = path.join(rootDir, 'fonts');
+    const fontsDestDir = path.join(androidWwwDir, 'fonts');
+    if (fs.existsSync(fontsSrcDir)) {
+        fs.mkdirSync(fontsDestDir, { recursive: true });
+        for (const fontFile of fs.readdirSync(fontsSrcDir)) {
+            fs.copyFileSync(path.join(fontsSrcDir, fontFile), path.join(fontsDestDir, fontFile));
+        }
     }
-    if (fs.existsSync(path.join(rootDir, 'icon-512.png'))) {
-        fs.copyFileSync(path.join(rootDir, 'icon-512.png'), path.join(androidWwwDir, 'icon-512.png'));
-    }
-    console.log('✅ Synchronized all assets to Android www directory');
+    console.log('✅ Synchronized all assets & bundled fonts to Android www directory');
 }
 
 console.log('🎉 Modern build completed successfully!');

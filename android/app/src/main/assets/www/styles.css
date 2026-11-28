@@ -73,7 +73,7 @@ body {
     align-items: center;
     background: #1a73e8;
     color: #ffffff;
-    padding: 10px 16px;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px 16px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
 }
 

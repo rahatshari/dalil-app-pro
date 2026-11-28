@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dalil-record-cache-v12';
+const CACHE_NAME = 'dalil-record-cache-v13';
 
 const STATIC_ASSETS = [
   './',
@@ -9,7 +9,12 @@ const STATIC_ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
-  './favicon.ico'
+  './favicon.ico',
+  './fonts/MaterialIcons-Regular.woff2',
+  './fonts/NotoSansBengali-Bengali.woff2',
+  './fonts/NotoSansBengali-Latin.woff2',
+  './fonts/NotoSerifBengali-Bengali.woff2',
+  './fonts/NotoSerifBengali-Latin.woff2'
 ];
 
 self.addEventListener('install', event => {
@@ -43,45 +48,32 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // 1. Navigation (HTML pages)
+  // 1. Navigation (HTML pages) - Cache First for instant launch, revalidate in background
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
-        .then(networkResponse => {
-          if (networkResponse && networkResponse.status === 200) {
-            const cloned = networkResponse.clone();
-            caches.open(CACHE_NAME).then(c => c.put(request, cloned));
-          }
-          return networkResponse;
-        })
-        .catch(async () => {
-          return (await caches.match('./index.html')) || 
-                 (await caches.match('index.html')) || 
-                 (await caches.match('./')) || 
-                 (await caches.match('/'));
-        })
-    );
-    return;
-  }
+      caches.match('./index.html').then(cachedPage => {
+        const networkFetch = fetch(request)
+          .then(networkResponse => {
+            if (networkResponse && networkResponse.status === 200) {
+              const cloned = networkResponse.clone();
+              caches.open(CACHE_NAME).then(c => c.put('./index.html', cloned));
+            }
+            return networkResponse;
+          })
+          .catch(() => null);
 
-  // 2. Google Fonts
-  if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com') {
-    event.respondWith(
-      caches.match(request).then(cached => {
-        if (cached) return cached;
-        return fetch(request).then(networkResponse => {
-          if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
-            const cloned = networkResponse.clone();
-            caches.open(CACHE_NAME).then(c => c.put(request, cloned));
-          }
-          return networkResponse;
-        }).catch(() => new Response('', { status: 408, statusText: 'Offline font' }));
+        return cachedPage || networkFetch.then(async res => {
+          return res ||
+                 (await caches.match('index.html')) ||
+                 (await caches.match('./')) ||
+                 (await caches.match('/'));
+        });
       })
     );
     return;
   }
 
-  // 3. Static assets: Cache First, fallback to Network
+  // 2. Static assets & bundled fonts: Cache First, fallback to Network
   event.respondWith(
     caches.match(request, { ignoreSearch: true }).then(cached => {
       if (cached) return cached;

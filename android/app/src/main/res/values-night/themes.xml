@@ -3,7 +3,7 @@
         <item name="android:windowBackground">@color/surface_white</item>
         <item name="android:statusBarColor">@color/surface_white</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:navigationBarColor">@color/surface_white</item>
-        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowFullscreen">false</item>
     </style>
 </resources>

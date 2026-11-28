@@ -65,6 +65,10 @@ android {
     buildFeatures {
         buildConfig = true
     }
+
+    androidResources {
+        noCompress += listOf("html", "js", "css", "json", "woff2", "png")
+    }
 }
 
 dependencies {
