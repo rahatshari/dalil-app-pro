@@ -76,16 +76,30 @@ function buildChromePrintHtml({ records = [], header = {}, orientation = 'portra
     return `<tbody class="record-group">${rowsHtml}</tbody>`;
   }).join('\n');
 
+  const bengaliFontUrl = `file://${path.join(__dirname, 'fonts', 'NotoSerifBengali-Bengali.woff2')}`;
+  const latinFontUrl = `file://${path.join(__dirname, 'fonts', 'NotoSerifBengali-Latin.woff2')}`;
+
   return `<!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <title>দলিল ফিগার (Dalil Figure)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  @page { size: A4 ${isLandscape ? 'landscape' : 'portrait'}; margin: ${pageMargin}; }
+  @font-face {
+    font-family: 'Noto Serif Bengali';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: block;
+    src: url('${bengaliFontUrl}') format('woff2');
+  }
+  @font-face {
+    font-family: 'Noto Serif Bengali';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: block;
+    src: url('${latinFontUrl}') format('woff2');
+  }
+  @page { size: A4 ${isLandscape ? 'landscape' : 'portrait'}; margin: 10mm; }
   * {
     box-sizing: border-box !important;
     -webkit-print-color-adjust: exact !important;
@@ -97,108 +111,108 @@ function buildChromePrintHtml({ records = [], header = {}, orientation = 'portra
     width: 100% !important;
     background: #ffffff !important;
     color: #000000 !important;
-    font-family: 'Noto Serif Bengali', 'SolaimanLipi', 'Kalpurush', serif !important;
+    font-family: 'Noto Serif Bengali', 'Times New Roman', serif !important;
   }
   .print-header {
     display: flex !important;
     flex-direction: row !important;
     justify-content: space-between !important;
-    align-items: flex-start !important;
-    padding: 0 0 6px 0 !important;
+    align-items: stretch !important;
+    padding: 2px 0 8px 0 !important;
     margin: 0 0 8px 0 !important;
+    border-bottom: 2px solid #000000 !important;
     width: 100% !important;
   }
   .header-col-left {
     flex: 1 !important;
     display: flex !important;
     flex-direction: column !important;
+    justify-content: center !important;
     font-size: 11px !important;
-    line-height: 1.45 !important;
+    line-height: 1.55 !important;
     color: #000000 !important;
     text-align: left !important;
   }
   .header-col-center {
-    flex: 1.3 !important;
+    flex: 1.5 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     text-align: center !important;
   }
   .header-col-center h3 {
-    font-size: 18px !important;
+    font-size: 18.5px !important;
     color: #000000 !important;
     font-weight: 700 !important;
     text-decoration: underline !important;
     margin: 0 !important;
-    line-height: 1.25 !important;
+    line-height: 1.2 !important;
   }
   .header-col-right {
     flex: 1 !important;
     display: flex !important;
     flex-direction: column !important;
+    justify-content: center !important;
     align-items: flex-end !important;
     text-align: right !important;
     font-size: 11px !important;
-    line-height: 1.45 !important;
+    line-height: 1.55 !important;
     color: #000000 !important;
   }
   table#main-table {
     font-size: ${isLandscape ? '11.5px' : '10.5px'} !important;
     width: 100% !important;
-    border-collapse: separate !important;
-    border-spacing: 0 !important;
-    border: none !important;
+    border-collapse: collapse !important;
+    border: 1.5px solid #000000 !important;
     margin: 0 !important;
     table-layout: fixed !important;
   }
   table#main-table th, table#main-table td {
-    border-top: none !important;
-    border-left: none !important;
-    border-right: 1pt solid #000000 !important;
-    border-bottom: 1pt solid #000000 !important;
-    padding: ${isLandscape ? '5px 4px' : '4px 3px'} !important;
+    border: 1px solid #000000 !important;
+    padding: ${isLandscape ? '6px 5px' : '5px 4px'} !important;
     color: #000000 !important;
     vertical-align: middle !important;
-    line-height: 1.35 !important;
+    line-height: 1.45 !important;
     word-break: break-word !important;
     overflow-wrap: break-word !important;
   }
-  table#main-table thead tr:first-child th {
-    border-top: 1pt solid #000000 !important;
-  }
-  table#main-table th:first-child,
-  table#main-table td.first-col-cell {
-    border-left: 1pt solid #000000 !important;
-  }
   table#main-table th {
-    background-color: #ededed !important;
+    background-color: #e0e0e0 !important;
+    color: #000000 !important;
     font-weight: 700 !important;
     text-align: center !important;
+    white-space: nowrap !important;
     font-size: ${isLandscape ? '11px' : '10.5px'} !important;
+    padding: 6px 3px !important;
+    border-bottom: 1.5px solid #000000 !important;
   }
   .align-center { text-align: center !important; }
   .dag-cell { text-align: center !important; word-break: break-word !important; }
   .person-data {
-    padding-bottom: 3px !important;
-    margin-bottom: 3px !important;
-    border-bottom: 1px dotted #666666 !important;
-    line-height: 1.35 !important;
+    padding-bottom: 4px !important;
+    margin-bottom: 4px !important;
+    border-bottom: 1px dotted #9aa0a6 !important;
+    line-height: 1.45 !important;
   }
   .person-data:last-child {
     border-bottom: none !important;
     margin-bottom: 0 !important;
     padding-bottom: 0 !important;
   }
-  #main-table col.col-1 { width: 4.5% !important; }
-  #main-table col.col-2 { width: 8.5% !important; }
-  #main-table col.col-3 { width: 9.5% !important; }
-  #main-table col.col-4 { width: 21% !important; }
-  #main-table col.col-5 { width: 21% !important; }
-  #main-table col.col-6 { width: 8% !important; }
-  #main-table col.col-7 { width: 9% !important; }
-  #main-table col.col-8 { width: 8.5% !important; }
-  #main-table col.col-9 { width: 10% !important; }
-  tbody.record-group { page-break-inside: avoid !important; break-inside: avoid !important; }
+  #main-table col.col-1 { width: 3.8% !important; }
+  #main-table col.col-2 { width: 7.7% !important; }
+  #main-table col.col-3 { width: 10.0% !important; }
+  #main-table col.col-4 { width: 16.3% !important; }
+  #main-table col.col-5 { width: 16.8% !important; }
+  #main-table col.col-6 { width: 8.5% !important; }
+  #main-table col.col-7 { width: 15.0% !important; }
+  #main-table col.col-8 { width: 10.7% !important; }
+  #main-table col.col-9 { width: 11.2% !important; }
+  tbody.record-group {
+    border-bottom: 1.8px solid #000000 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
   tr { page-break-inside: avoid !important; break-inside: avoid !important; }
   thead { display: table-header-group !important; }
 </style>
@@ -217,7 +231,8 @@ function buildChromePrintHtml({ records = [], header = {}, orientation = 'portra
       <div class="header-col-right">
         <span><strong>প্রস্তুতকারক:</strong></span>
         <span>${creator}</span>
-        <span style="margin-top:2px;"><strong>তারিখ:</strong> <span>${dateStr}</span></span>
+        <span style="margin-top:3px;"><strong>তারিখ:</strong></span>
+        <span>${dateStr}</span>
       </div>
     </div>
     <table id="main-table">

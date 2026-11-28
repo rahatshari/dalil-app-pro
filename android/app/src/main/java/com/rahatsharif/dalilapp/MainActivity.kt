@@ -7,6 +7,8 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.print.PrintAttributes
 import android.print.PrintManager
 import android.view.View
@@ -36,6 +38,14 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var rootContainer: FrameLayout
     private lateinit var webView: WebView
+    private var printHostLayout: PrintHostLayout? = null
+    private var printWebView: WebView? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var activePrintToken: Int = 0
+    private var printedToken: Int = -1
+    private var pendingPrintOrientation: String = "portrait"
+    private var pendingPrintJobTitle: String = "Dalil_Figure_Print"
+
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
     private var pendingBackupContent: String = "[]"
 
@@ -303,6 +313,169 @@ class MainActivity : AppCompatActivity() {
         view.addJavascriptInterface(AndroidNativeBridge(), "AndroidNative")
     }
 
+    /**
+     * Lazily initializes a dedicated Chrome-identical A4 print WebView (`useWideViewPort = false`,
+     * `loadWithOverviewMode = false`, `textZoom = 100`) so Android PDF / Print output matches
+     * Desktop & Mobile Google Chrome pixel-for-pixel without disturbing the live UI WebView.
+     */
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun ensurePrintWebView(): WebView {
+        printWebView?.let { return it }
+
+        val host = PrintHostLayout(this).apply {
+            layoutParams = FrameLayout.LayoutParams(1, 1)
+            alpha = 0f
+            translationX = -20000f
+            isClickable = false
+            isFocusable = false
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        }
+
+        val pWebView = WebView(this).apply {
+            setBackgroundColor(Color.WHITE)
+            isClickable = false
+            isFocusable = false
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+            settings.apply {
+                javaScriptEnabled = true
+                allowFileAccess = true
+                allowContentAccess = true
+                @Suppress("DEPRECATION")
+                allowFileAccessFromFileURLs = true
+                @Suppress("DEPRECATION")
+                allowUniversalAccessFromFileURLs = true
+                // Exact Desktop/Chrome print layout geometry (immune to mobile screen width & font zoom)
+                useWideViewPort = false
+                loadWithOverviewMode = false
+                textZoom = 100
+                builtInZoomControls = false
+                displayZoomControls = false
+                layoutAlgorithm = WebSettings.LayoutAlgorithm.NORMAL
+                cacheMode = WebSettings.LOAD_DEFAULT
+                if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+                    WebSettingsCompat.setAlgorithmicDarkeningAllowed(this, false)
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    @Suppress("DEPRECATION")
+                    forceDark = WebSettings.FORCE_DARK_OFF
+                }
+            }
+            addJavascriptInterface(PrintReadyBridge(), "AndroidPrintBridge")
+            webViewClient = object : WebViewClient() {
+                override fun onPageFinished(view: WebView?, url: String?) {
+                    super.onPageFinished(view, url)
+                    val tokenSnapshot = activePrintToken
+                    // Safety fallback if document.fonts.ready callback hasn't fired within 350ms
+                    mainHandler.postDelayed({
+                        dispatchPrintJobForToken(tokenSnapshot)
+                    }, 350)
+                }
+            }
+        }
+
+        host.addView(pWebView)
+        // Add at index 0 behind the opaque main UI WebView
+        rootContainer.addView(host, 0)
+
+        printHostLayout = host
+        printWebView = pWebView
+        return pWebView
+    }
+
+    private fun dispatchPrintJobForToken(token: Int) {
+        if (isFinishing || isDestroyed) return
+        if (token != activePrintToken || printedToken == token) return
+        printedToken = token
+
+        val targetWebView = printWebView ?: webView
+        launchSystemPrintSpooler(targetWebView, pendingPrintOrientation, pendingPrintJobTitle)
+    }
+
+    private fun launchSystemPrintSpooler(
+        sourceWebView: WebView,
+        orientation: String?,
+        jobTitle: String?
+    ) {
+        try {
+            val printManager = getSystemService(Context.PRINT_SERVICE) as? PrintManager
+            if (printManager == null) {
+                Toast.makeText(
+                    this@MainActivity,
+                    "প্রিন্ট সার্ভিস পাওয়া যায়নি",
+                    Toast.LENGTH_SHORT
+                ).show()
+                return
+            }
+
+            val isLandscape = orientation.equals("landscape", ignoreCase = true)
+            val mediaSize = if (isLandscape) {
+                PrintAttributes.MediaSize.ISO_A4.asLandscape()
+            } else {
+                PrintAttributes.MediaSize.ISO_A4.asPortrait()
+            }
+
+            val printAttributes = PrintAttributes.Builder()
+                .setMediaSize(mediaSize)
+                .setResolution(PrintAttributes.Resolution("pdf", "pdf", 300, 300))
+                .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+                .setColorMode(PrintAttributes.COLOR_MODE_COLOR)
+                .build()
+
+            val safeTitle = if (jobTitle.isNullOrBlank()) "Dalil_Figure_Print" else jobTitle
+            val printAdapter = sourceWebView.createPrintDocumentAdapter(safeTitle)
+            printManager.print(safeTitle, printAdapter, printAttributes)
+        } catch (e: Exception) {
+            Toast.makeText(
+                this@MainActivity,
+                "প্রিন্ট চালু করা যায়নি: ${e.message}",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
+    /**
+     * Off-screen container that measures the dedicated print WebView at exact A4 CSS pixel width
+     * (`794dp` portrait / `1123dp` landscape) regardless of mobile screen width.
+     */
+    private class PrintHostLayout(context: Context) : ViewGroup(context) {
+        private var isLandscapeMode: Boolean = false
+
+        fun setLandscape(landscape: Boolean) {
+            if (isLandscapeMode != landscape) {
+                isLandscapeMode = landscape
+                requestLayout()
+            }
+        }
+
+        override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+            val density = resources.displayMetrics.density
+            val pageW = ((if (isLandscapeMode) 1123 else 794) * density).toInt()
+            val pageH = ((if (isLandscapeMode) 794 else 1123) * density).toInt()
+            val childWSpec = MeasureSpec.makeMeasureSpec(pageW, MeasureSpec.EXACTLY)
+            val childHSpec = MeasureSpec.makeMeasureSpec(pageH, MeasureSpec.EXACTLY)
+            for (i in 0 until childCount) {
+                getChildAt(i).measure(childWSpec, childHSpec)
+            }
+            setMeasuredDimension(1, 1)
+        }
+
+        override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+            for (i in 0 until childCount) {
+                val child = getChildAt(i)
+                child.layout(0, 0, child.measuredWidth, child.measuredHeight)
+            }
+        }
+    }
+
+    inner class PrintReadyBridge {
+        @JavascriptInterface
+        fun onPrintDomReady() {
+            mainHandler.post {
+                dispatchPrintJobForToken(activePrintToken)
+            }
+        }
+    }
+
     inner class AndroidNativeBridge {
 
         @JavascriptInterface
@@ -311,42 +484,40 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun printHtml(htmlContent: String?, orientation: String?, jobTitle: String?) {
+            runOnUiThread {
+                if (htmlContent.isNullOrBlank()) {
+                    launchSystemPrintSpooler(webView, orientation, jobTitle)
+                    return@runOnUiThread
+                }
+
+                val isLandscape = orientation.equals("landscape", ignoreCase = true)
+                activePrintToken += 1
+                val token = activePrintToken
+                pendingPrintOrientation = if (isLandscape) "landscape" else "portrait"
+                pendingPrintJobTitle = if (jobTitle.isNullOrBlank()) "Dalil_Figure_Print" else jobTitle
+
+                val pWebView = ensurePrintWebView()
+                printHostLayout?.setLandscape(isLandscape)
+                pWebView.loadDataWithBaseURL(
+                    "file:///android_asset/www/",
+                    htmlContent,
+                    "text/html",
+                    "UTF-8",
+                    null
+                )
+
+                // Ultimate safety timeout in case onPageFinished is delayed
+                mainHandler.postDelayed({
+                    dispatchPrintJobForToken(token)
+                }, 800)
+            }
+        }
+
+        @JavascriptInterface
         fun printPage(orientation: String?) {
             runOnUiThread {
-                try {
-                    val printManager = getSystemService(Context.PRINT_SERVICE) as? PrintManager
-                    if (printManager == null) {
-                        Toast.makeText(
-                            this@MainActivity,
-                            "প্রিন্ট সার্ভিস পাওয়া যায়নি",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                        return@runOnUiThread
-                    }
-
-                    val isLandscape = orientation.equals("landscape", ignoreCase = true)
-                    val mediaSize = if (isLandscape) {
-                        PrintAttributes.MediaSize.ISO_A4.asLandscape()
-                    } else {
-                        PrintAttributes.MediaSize.ISO_A4.asPortrait()
-                    }
-
-                    val printAttributes = PrintAttributes.Builder()
-                        .setMediaSize(mediaSize)
-                        .setResolution(PrintAttributes.Resolution("pdf", "pdf", 300, 300))
-                        .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
-                        .setColorMode(PrintAttributes.COLOR_MODE_COLOR)
-                        .build()
-
-                    val printAdapter = webView.createPrintDocumentAdapter("Dalil_Figure_Print")
-                    printManager.print("Dalil_Figure_Print", printAdapter, printAttributes)
-                } catch (e: Exception) {
-                    Toast.makeText(
-                        this@MainActivity,
-                        "প্রিন্ট চালু করা যায়নি: ${e.message}",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
+                launchSystemPrintSpooler(webView, orientation, "Dalil_Figure_Print")
             }
         }
 
@@ -366,8 +537,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        mainHandler.removeCallbacksAndMessages(null)
         filePathCallback?.onReceiveValue(null)
         filePathCallback = null
+        printWebView?.destroy()
+        printWebView = null
+        printHostLayout = null
         super.onDestroy()
     }
 }

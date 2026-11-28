@@ -1224,34 +1224,34 @@
             }
         }
 
-        /* Authentic Clean 3-Column Header (Matches Table Width 100%) */
+        /* Authentic Clean 3-Column Header (Matches Google Chrome PDF 100%) */
         .print-header {
             display: flex; 
             justify-content: space-between;
-            align-items: flex-start;
-            padding: 0 0 10px 0;
+            align-items: stretch;
+            padding: 2px 0 10px 0;
             background: transparent;
-            border-bottom: none;
+            border-bottom: 2px solid #000000;
             margin-bottom: 10px;
             gap: 10px;
             box-sizing: border-box;
             width: 100%;
             min-width: 0;
-            font-family: 'Noto Serif Bengali', serif;
+            font-family: 'Noto Serif Bengali', 'Times New Roman', serif;
         }
         .header-col-left { 
             flex: 1; 
             display: flex; 
             flex-direction: column; 
-            justify-content: flex-start; 
+            justify-content: center; 
             font-size: 12.5px; 
-            line-height: 1.5; 
+            line-height: 1.55; 
             color: #000000; 
             text-align: left; 
         }
         .header-col-left strong { font-weight: 700; color: #000000; }
         .header-col-center { 
-            flex: 1.3; 
+            flex: 1.5; 
             display: flex; 
             align-items: center; 
             justify-content: center; 
@@ -1263,19 +1263,18 @@
             font-weight: 700; 
             color: #000000; 
             text-decoration: underline; 
-            line-height: 1.25; 
-            letter-spacing: 0.2px; 
-            font-family: 'Noto Serif Bengali', serif;
+            line-height: 1.2; 
+            font-family: 'Noto Serif Bengali', 'Times New Roman', serif;
         }
         .header-col-right { 
             flex: 1; 
             display: flex; 
             flex-direction: column; 
-            justify-content: flex-start; 
+            justify-content: center; 
             align-items: flex-end; 
             text-align: right; 
             font-size: 12.5px; 
-            line-height: 1.5; 
+            line-height: 1.55; 
             color: #000000; 
         }
         .header-col-right strong { font-weight: 700; color: #000000; }
@@ -1292,7 +1291,7 @@
 
         #default-title { display: none; }
 
-        /* Table Styling - Exact 100% alignment with header & border-collapse: separate for rowspan borders */
+        /* Table Styling - Exact Google Chrome Print Aesthetic */
         .table-responsive {
             width: 100%;
             overflow: visible;
@@ -1301,59 +1300,50 @@
         table#main-table { 
             width: 100%; 
             min-width: 0; 
-            border-collapse: separate; 
-            border-spacing: 0;
-            font-size: 12px; 
+            border-collapse: collapse; 
+            font-size: 11.5px; 
             background: #ffffff; 
-            border: none;
-            font-family: 'Noto Serif Bengali', serif;
+            border: 1.5px solid #000000;
+            font-family: 'Noto Serif Bengali', 'Times New Roman', serif;
             table-layout: fixed;
             box-sizing: border-box;
         }
         table#main-table th, table#main-table td { 
-            border-top: none;
-            border-left: none;
-            border-right: 1px solid #000000; 
-            border-bottom: 1px solid #000000; 
+            border: 1px solid #000000; 
             padding: 6px 5px; 
             vertical-align: middle; 
-            line-height: 1.4; 
+            line-height: 1.45; 
             color: #000000;
             box-sizing: border-box;
             word-break: break-word;
             overflow-wrap: break-word;
         }
-        table#main-table thead tr:first-child th {
-            border-top: 1px solid #000000;
-        }
-        table#main-table th:first-child,
-        table#main-table td.first-col-cell {
-            border-left: 1px solid #000000;
-        }
         table#main-table th { 
-            background-color: #ededed; 
+            background-color: #e0e0e0; 
             color: #000000; 
             font-weight: 700; 
             text-align: center; 
-            white-space: normal; 
-            word-break: break-word;
-            overflow-wrap: break-word;
-            font-size: 11.5px;
-            padding: 5px 3px;
+            white-space: nowrap; 
+            font-size: 11px;
+            padding: 6px 3px;
+            border-bottom: 1.5px solid #000000;
+        }
+        table#main-table tbody.record-group {
+            border-bottom: 1.8px solid #000000;
         }
         .align-center { text-align: center !important; }
         
-        /* On-screen 10-column distribution using colgroup */
-        #main-table col.col-1 { width: 4.5%; }
-        #main-table col.col-2 { width: 8%; }
-        #main-table col.col-3 { width: 11%; }
-        #main-table col.col-4 { width: 18.25%; }
-        #main-table col.col-5 { width: 18.25%; }
-        #main-table col.col-6 { width: 7.5%; }
-        #main-table col.col-7 { width: 8.5%; }
-        #main-table col.col-8 { width: 8.5%; }
-        #main-table col.col-9 { width: 8.5%; }
-        #main-table col.col-10 { width: 7%; }
+        /* On-screen 10-column distribution matching Chrome 9-column proportions + 7% action col */
+        #main-table col.col-1 { width: 3.6%; }
+        #main-table col.col-2 { width: 7.2%; }
+        #main-table col.col-3 { width: 9.3%; }
+        #main-table col.col-4 { width: 15.2%; }
+        #main-table col.col-5 { width: 15.6%; }
+        #main-table col.col-6 { width: 7.9%; }
+        #main-table col.col-7 { width: 13.9%; }
+        #main-table col.col-8 { width: 9.9%; }
+        #main-table col.col-9 { width: 10.4%; }
+        #main-table col.col-10 { width: 7.0%; }
 
         .dag-cell {
             word-wrap: break-word;
@@ -1364,8 +1354,8 @@
         .person-data { 
             padding-bottom: 4px; 
             margin-bottom: 4px; 
-            border-bottom: 1px dotted #888888; 
-            line-height: 1.4;
+            border-bottom: 1px dotted #9aa0a6; 
+            line-height: 1.45;
         }
         .person-data:last-child { 
             border-bottom: none; 
@@ -1406,8 +1396,7 @@
         }
 
         /* ==========================================================================
-           ACCURATE PRINT CSS (@media print)
-           Google Chrome, Android WebView, and Desktop Native Spooler
+           ACCURATE GOOGLE CHROME PRINT CSS (@media print)
            ========================================================================== */
         @media print {
             * {
@@ -1424,7 +1413,7 @@
                 padding: 0 !important; 
                 margin: 0 !important; 
                 color: #000000 !important; 
-                font-family: 'Noto Serif Bengali', 'SolaimanLipi', 'Kalpurush', serif !important; 
+                font-family: 'Noto Serif Bengali', 'Times New Roman', serif !important; 
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
@@ -1475,30 +1464,21 @@
                 outline: none !important;
                 overflow: visible !important; 
                 display: block !important;
-                font-family: 'Noto Serif Bengali', 'SolaimanLipi', 'Kalpurush', serif !important;
+                font-family: 'Noto Serif Bengali', 'Times New Roman', serif !important;
             }
 
-            /* Outer Page Border strictly within printable margin - Never clipped */
-            #pdf-section.has-outer-border {
-                border: 1.5px solid #000000 !important;
-                padding: 4mm !important;
-                width: calc(100% - 1mm) !important;
-                margin: 0 auto !important;
-                box-sizing: border-box !important;
-                outline: none !important;
-                -webkit-box-decoration-break: clone;
-                box-decoration-break: clone;
-            }
-
-            /* Authentic Clean Header - Matching reference PDF */
+            /* Authentic Google Chrome 3-Column Header with 2px solid black divider */
             #print-header-layout, .print-header { 
                 display: flex !important; 
                 flex-direction: row !important;
                 justify-content: space-between !important; 
-                align-items: flex-start !important; 
-                border: none !important; 
+                align-items: stretch !important; 
+                border-top: none !important;
+                border-left: none !important;
+                border-right: none !important;
+                border-bottom: 2px solid #000000 !important; 
                 border-radius: 0 !important; 
-                padding: 0 0 6px 0 !important; 
+                padding: 2px 0 8px 0 !important; 
                 margin: 0 0 8px 0 !important; 
                 background: transparent !important; 
                 box-shadow: none !important; 
@@ -1511,39 +1491,39 @@
                 flex: 1 !important; 
                 display: flex !important; 
                 flex-direction: column !important; 
-                justify-content: flex-start !important; 
+                justify-content: center !important; 
                 font-size: 11px !important; 
-                line-height: 1.4 !important; 
+                line-height: 1.55 !important; 
                 color: #000000 !important; 
                 text-align: left !important;
             }
             .header-col-left strong { font-weight: 700 !important; color: #000000 !important; }
             .header-col-center { 
-                flex: 1.3 !important; 
+                flex: 1.5 !important; 
                 display: flex !important; 
                 align-items: center !important; 
                 justify-content: center !important; 
                 text-align: center !important; 
             }
             .header-col-center h3 { 
-                font-size: 18px !important; 
+                font-size: 18.5px !important; 
                 color: #000000 !important; 
                 font-weight: 700 !important; 
                 text-decoration: underline !important; 
                 margin: 0 !important; 
                 padding: 0 !important;
-                line-height: 1.25 !important;
-                font-family: 'Noto Serif Bengali', serif !important;
+                line-height: 1.2 !important;
+                font-family: 'Noto Serif Bengali', 'Times New Roman', serif !important;
             }
             .header-col-right { 
                 flex: 1 !important; 
                 display: flex !important; 
                 flex-direction: column !important; 
-                justify-content: flex-start !important; 
+                justify-content: center !important; 
                 align-items: flex-end !important; 
                 text-align: right !important; 
                 font-size: 11px !important; 
-                line-height: 1.4 !important; 
+                line-height: 1.55 !important; 
                 color: #000000 !important; 
             }
             .header-col-right strong { font-weight: 700 !important; color: #000000 !important; }
@@ -1564,40 +1544,32 @@
                 width: 100% !important; 
                 min-width: 0 !important;
                 max-width: 100% !important;
-                border-collapse: separate !important; 
-                border-spacing: 0 !important;
-                border: none !important; 
+                border-collapse: collapse !important; 
+                border: 1.5px solid #000000 !important; 
                 box-sizing: border-box !important;
                 margin: 0 !important;
                 table-layout: fixed !important;
-                font-family: 'Noto Serif Bengali', serif !important;
+                font-family: 'Noto Serif Bengali', 'Times New Roman', serif !important;
             }
             table#main-table th, table#main-table td { 
-                border-top: none !important;
-                border-left: none !important;
-                border-right: 1pt solid #000000 !important; 
-                border-bottom: 1pt solid #000000 !important; 
-                padding: 4px 3px !important; 
+                border: 1px solid #000000 !important; 
+                padding: 5px 4px !important; 
                 color: #000000 !important;
                 vertical-align: middle !important;
-                line-height: 1.35 !important;
+                line-height: 1.45 !important;
                 box-sizing: border-box !important;
                 word-break: break-word !important;
                 overflow-wrap: break-word !important;
             }
-            table#main-table thead tr:first-child th {
-                border-top: 1pt solid #000000 !important;
-            }
-            table#main-table th:first-child,
-            table#main-table td.first-col-cell {
-                border-left: 1pt solid #000000 !important;
-            }
             table#main-table th { 
-                background-color: #ededed !important; 
+                background-color: #e0e0e0 !important; 
+                color: #000000 !important;
                 font-weight: 700 !important;
                 text-align: center !important;
                 font-size: 10.5px !important;
-                white-space: normal !important;
+                padding: 6px 3px !important;
+                white-space: nowrap !important;
+                border-bottom: 1.5px solid #000000 !important;
                 -webkit-print-color-adjust: exact !important; 
                 print-color-adjust: exact !important;
             }
@@ -1605,30 +1577,30 @@
                 text-align: center !important;
             }
 
-            /* Accurate 100% Full-Width Column Proportions in Print via <col> (Safe with rowspan) */
-            #main-table col.col-1 { width: 4.5% !important; }
-            #main-table col.col-2 { width: 8.5% !important; }
-            #main-table col.col-3 { width: 11% !important; }
-            #main-table col.col-4 { width: 20.25% !important; }
-            #main-table col.col-5 { width: 20.25% !important; }
-            #main-table col.col-6 { width: 8% !important; }
-            #main-table col.col-7 { width: 9% !important; }
-            #main-table col.col-8 { width: 8.5% !important; }
-            #main-table col.col-9 { width: 10% !important; }
+            /* Exact Google Chrome 9-Column Proportions (Sum = 100.0%) */
+            #main-table col.col-1 { width: 3.8% !important; }
+            #main-table col.col-2 { width: 7.7% !important; }
+            #main-table col.col-3 { width: 10.0% !important; }
+            #main-table col.col-4 { width: 16.3% !important; }
+            #main-table col.col-5 { width: 16.8% !important; }
+            #main-table col.col-6 { width: 8.5% !important; }
+            #main-table col.col-7 { width: 15.0% !important; }
+            #main-table col.col-8 { width: 10.7% !important; }
+            #main-table col.col-9 { width: 11.2% !important; }
 
             /* Enhanced formatting when printed in Landscape mode */
             .orient-landscape table#main-table {
                 font-size: 11.5px !important;
             }
             .orient-landscape table#main-table th, .orient-landscape table#main-table td {
-                padding: 5px 4px !important;
+                padding: 6px 5px !important;
             }
 
             .person-data { 
-                padding-bottom: 3px !important; 
-                margin-bottom: 3px !important; 
-                border-bottom: 1px dotted #666666 !important; 
-                line-height: 1.35 !important;
+                padding-bottom: 4px !important; 
+                margin-bottom: 4px !important; 
+                border-bottom: 1px dotted #9aa0a6 !important; 
+                line-height: 1.45 !important;
             }
             .person-data:last-child { 
                 border-bottom: none !important; 
@@ -1646,8 +1618,9 @@
             
             #default-title { display: none !important; }
             
-            /* Prevent awkward table row or content splitting across pages */
+            /* Bold deed group bottom separator & prevent awkward row splitting across pages */
             tbody.record-group { 
+                border-bottom: 1.8px solid #000000 !important;
                 page-break-inside: avoid !important; 
                 break-inside: avoid !important; 
             }
@@ -1958,7 +1931,8 @@
                 <div class="header-col-right">
                     <span><strong>প্রস্তুতকারক:</strong></span>
                     <span id="out_creator">মোঃ আব্দুল্লাহ আল রাহাত</span>
-                    <span style="margin-top:2px;"><strong>তারিখ:</strong> <span id="out_g_date"></span></span>
+                    <span style="margin-top:3px;"><strong>তারিখ:</strong></span>
+                    <span id="out_g_date"></span>
                 </div>
             </div>
             
@@ -2614,8 +2588,265 @@
         const styleTag = document.getElementById('dynamic-print-css');
         if (!styleTag) return;
 
-        const marginCSS = currentOrientation === 'landscape' ? '8mm 10mm 8mm 10mm' : '10mm 8mm 10mm 8mm';
-        styleTag.innerHTML = `@page { size: A4 ${currentOrientation}; margin: ${marginCSS}; }`;
+        styleTag.innerHTML = `@page { size: A4 ${currentOrientation}; margin: 10mm; }`;
+    }
+
+    function buildChromePrintDocumentHTML() {
+        const isLandscape = currentOrientation === 'landscape';
+        const title = escapeHTML(document.getElementById('out_main_title')?.innerText || 'দলিলে জমির হিসাব');
+        const zila = escapeHTML(document.getElementById('out_zila')?.innerText || 'বাগেরহাট');
+        const upazila = escapeHTML(document.getElementById('out_upazila')?.innerText || 'মোড়েলগঞ্জ');
+        const mouza = escapeHTML(document.getElementById('out_mouza')?.innerText || '৯৩ পাঠামারা');
+        const creator = escapeHTML(document.getElementById('out_creator')?.innerText || 'মোঃ আব্দুল্লাহ আল রাহাত');
+        const dateStr = escapeHTML(document.getElementById('out_g_date')?.innerText || '');
+
+        let tbodyHTML = '';
+        dalilRecords.forEach((record) => {
+            const khatians = Array.isArray(record.khatians) && record.khatians.length > 0
+                ? record.khatians
+                : [{ type: '', no: '-', land: '-', dag: '-' }];
+            const kCount = khatians.length;
+
+            const k0 = khatians[0];
+            const k0Format = (k0.type && k0.no !== '-')
+                ? `<b>${escapeHTML(k0.type)}:</b> ${escapeHTML(k0.no)}`
+                : (k0.type ? `<b>${escapeHTML(k0.type)}</b>` : (k0.no !== '-' ? escapeHTML(k0.no) : '-'));
+            const k0Dag = (k0.dag && k0.dag !== '-') ? escapeHTML(String(k0.dag).replace(/,\s*/g, ', ')) : '-';
+
+            let rows = `<tr>` +
+                `<td rowspan="${kCount}" class="align-center">${escapeHTML(record.sl_no || '')}</td>` +
+                `<td rowspan="${kCount}" class="align-center">${escapeHTML(record.dalil_no || '')}</td>` +
+                `<td rowspan="${kCount}" class="align-center">${escapeHTML(record.dateVal || '')}</td>` +
+                `<td rowspan="${kCount}">${record.receiversHTML || ''}</td>` +
+                `<td rowspan="${kCount}">${record.donorsHTML || ''}</td>` +
+                `<td rowspan="${kCount}" class="align-center">${escapeHTML(record.total_land || '')}</td>` +
+                `<td class="align-center">${k0Format}</td>` +
+                `<td class="align-center">${escapeHTML(k0.land || '-')}</td>` +
+                `<td class="align-center dag-cell">${k0Dag}</td>` +
+                `</tr>`;
+
+            for (let i = 1; i < kCount; i++) {
+                const ki = khatians[i];
+                const kiFormat = (ki.type && ki.no !== '-')
+                    ? `<b>${escapeHTML(ki.type)}:</b> ${escapeHTML(ki.no)}`
+                    : (ki.type ? `<b>${escapeHTML(ki.type)}</b>` : (ki.no !== '-' ? escapeHTML(ki.no) : '-'));
+                const kiDag = (ki.dag && ki.dag !== '-') ? escapeHTML(String(ki.dag).replace(/,\s*/g, ', ')) : '-';
+                rows += `<tr>` +
+                    `<td class="align-center">${kiFormat}</td>` +
+                    `<td class="align-center">${escapeHTML(ki.land || '-')}</td>` +
+                    `<td class="align-center dag-cell">${kiDag}</td>` +
+                    `</tr>`;
+            }
+
+            tbodyHTML += `<tbody class="record-group">${rows}</tbody>`;
+        });
+
+        return `<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>${title}</title>
+<style>
+  @font-face {
+    font-family: 'Noto Serif Bengali';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: block;
+    src: url('fonts/NotoSerifBengali-Bengali.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Noto Serif Bengali';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: block;
+    src: url('fonts/NotoSerifBengali-Latin.woff2') format('woff2');
+  }
+  @page { margin: 10mm; }
+  * {
+    box-sizing: border-box !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: 'Noto Serif Bengali', 'Times New Roman', serif !important;
+  }
+  .print-header {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: stretch !important;
+    padding: 2px 0 8px 0 !important;
+    margin: 0 0 8px 0 !important;
+    border-bottom: 2px solid #000000 !important;
+    width: 100% !important;
+  }
+  .header-col-left {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    font-size: 11px !important;
+    line-height: 1.55 !important;
+    color: #000000 !important;
+    text-align: left !important;
+  }
+  .header-col-left strong, .header-col-right strong {
+    font-weight: 700 !important;
+    color: #000000 !important;
+  }
+  .header-col-center {
+    flex: 1.5 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  .header-col-center h3 {
+    margin: 0 !important;
+    font-size: 18.5px !important;
+    font-weight: 700 !important;
+    color: #000000 !important;
+    text-decoration: underline !important;
+    line-height: 1.2 !important;
+  }
+  .header-col-right {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-end !important;
+    text-align: right !important;
+    font-size: 11px !important;
+    line-height: 1.55 !important;
+    color: #000000 !important;
+  }
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: ${isLandscape ? '11.5px' : '10.5px'} !important;
+    background: #ffffff !important;
+    border: 1.5px solid #000000 !important;
+    table-layout: fixed !important;
+  }
+  col.col-1 { width: 3.8% !important; }
+  col.col-2 { width: 7.7% !important; }
+  col.col-3 { width: 10.0% !important; }
+  col.col-4 { width: 16.3% !important; }
+  col.col-5 { width: 16.8% !important; }
+  col.col-6 { width: 8.5% !important; }
+  col.col-7 { width: 15.0% !important; }
+  col.col-8 { width: 10.7% !important; }
+  col.col-9 { width: 11.2% !important; }
+  th, td {
+    border: 1px solid #000000 !important;
+    padding: ${isLandscape ? '6px 5px' : '5px 4px'} !important;
+    text-align: left !important;
+    vertical-align: middle !important;
+    line-height: 1.45 !important;
+    color: #000000 !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+  th {
+    background-color: #e0e0e0 !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    font-size: ${isLandscape ? '11px' : '10.5px'} !important;
+    padding: 6px 3px !important;
+    border-bottom: 1.5px solid #000000 !important;
+  }
+  tbody.record-group {
+    border-bottom: 1.8px solid #000000 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  thead { display: table-header-group !important; }
+  .align-center { text-align: center !important; }
+  .dag-cell { text-align: center !important; word-break: break-word !important; }
+  .person-data {
+    padding-bottom: 4px !important;
+    margin-bottom: 4px !important;
+    border-bottom: 1px dotted #9aa0a6 !important;
+    line-height: 1.45 !important;
+  }
+  .person-data:last-child {
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+</style>
+</head>
+<body>
+  <div class="print-header">
+    <div class="header-col-left">
+      <span><strong>জেলা:</strong> ${zila}</span>
+      <span><strong>উপজেলা:</strong> ${upazila}</span>
+      <span><strong>মৌজা:</strong> ${mouza}</span>
+    </div>
+    <div class="header-col-center">
+      <h3>${title}</h3>
+    </div>
+    <div class="header-col-right">
+      <span><strong>প্রস্তুতকারক:</strong></span>
+      <span>${creator}</span>
+      <span style="margin-top:3px;"><strong>তারিখ:</strong></span>
+      <span>${dateStr}</span>
+    </div>
+  </div>
+  <table>
+    <colgroup>
+      <col class="col-1"><col class="col-2"><col class="col-3"><col class="col-4"><col class="col-5">
+      <col class="col-6"><col class="col-7"><col class="col-8"><col class="col-9">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>নং</th>
+        <th>দলিল নং</th>
+        <th>তারিখ</th>
+        <th>গ্রহীতা(গণ)</th>
+        <th>দাতা(গণ)</th>
+        <th>মোট জমি</th>
+        <th>খতিয়ান</th>
+        <th>খতিয়ানের জমি</th>
+        <th>দাগ নং</th>
+      </tr>
+    </thead>
+    ${tbodyHTML}
+  </table>
+  <script>
+    (function() {
+      var notified = false;
+      function notifyReady() {
+        if (notified) return;
+        notified = true;
+        if (window.AndroidPrintBridge && typeof window.AndroidPrintBridge.onPrintDomReady === 'function') {
+          window.AndroidPrintBridge.onPrintDomReady();
+        }
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function() {
+          requestAnimationFrame(notifyReady);
+        }).catch(notifyReady);
+        setTimeout(notifyReady, 300);
+      } else {
+        window.onload = notifyReady;
+        setTimeout(notifyReady, 200);
+      }
+    })();
+  <\/script>
+</body>
+</html>`;
     }
 
     function triggerPrintDocument() {
@@ -2625,9 +2856,17 @@
             return;
         }
 
-        // Temporarily clear preview transform and set desktop viewport width so mobile WebView prints full A4 width
-        const vpMeta = document.querySelector('meta[name="viewport"]');
-        const originalVp = vpMeta ? vpMeta.getAttribute('content') : '';
+        const mouzaRaw = (document.getElementById('out_mouza')?.innerText || 'দলিল_ফিগার').trim().replace(/[/\\?%*:|"<>\\s]+/g, '_');
+        const jobTitle = `দলিল_ফিগার_${mouzaRaw}`;
+
+        // Native Android APK: print from dedicated Chrome-identical A4 WebView (zero UI distortion or race conditions)
+        if (window.AndroidNative && typeof window.AndroidNative.printHtml === 'function') {
+            const cleanHtml = buildChromePrintDocumentHTML();
+            window.AndroidNative.printHtml(cleanHtml, currentOrientation, jobTitle);
+            return;
+        }
+
+        // Browser (Google Chrome / Desktop / Mobile Browser): print cleanly via @media print
         const stage = document.getElementById('a4-preview-stage');
         const sizer = document.getElementById('a4-sheet-sizer');
         const sheet = document.getElementById('pdf-section');
@@ -2646,32 +2885,22 @@
             stage.style.overflow = 'visible';
         }
 
-        if (vpMeta) {
-            vpMeta.setAttribute('content', 'width=1024, initial-scale=1.0');
-        }
-        window.scrollTo(0, 0);
-
         let restored = false;
         const restorePreview = () => {
             if (restored) return;
             restored = true;
-            if (vpMeta && originalVp) {
-                vpMeta.setAttribute('content', originalVp);
-            }
             if (stage) stage.style.overflow = '';
             requestAnimationFrame(updatePreviewSheetScale);
         };
         window.addEventListener('afterprint', restorePreview, { once: true });
 
-        setTimeout(() => {
-            if (window.AndroidNative && typeof window.AndroidNative.printPage === 'function') {
-                window.AndroidNative.printPage(currentOrientation);
-                setTimeout(restorePreview, 2500);
-            } else {
-                window.print();
-                setTimeout(restorePreview, 1500);
-            }
-        }, 150);
+        if (window.AndroidNative && typeof window.AndroidNative.printPage === 'function') {
+            window.AndroidNative.printPage(currentOrientation);
+            setTimeout(restorePreview, 2500);
+        } else {
+            window.print();
+            setTimeout(restorePreview, 1500);
+        }
     }
 
     // Fallback html2pdf.js download method (if external html2pdf script is used)
